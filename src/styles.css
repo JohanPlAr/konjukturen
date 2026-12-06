@@ -77,6 +77,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #4f94bb; outline-offs
 .updated-label { color: var(--muted); font-family: 'Plus Jakarta Sans', sans-serif; margin-right: 4px; }
 .topbar-method, .text-button { border: 0; padding: 0; background: none; color: var(--muted-strong); font-size: 11px; font-weight: 600; cursor: pointer; transition: color .18s ease; }
 .topbar-method:hover, .text-button:hover { color: #347d98; }
+.language-toggle { height: 31px; min-width: 35px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted-strong); background: var(--surface); font: 600 9px var(--mono); cursor: pointer; transition: all .18s ease; }
+.language-toggle:hover { color: var(--text-strong); border-color: var(--line-strong); }
 .theme-toggle, .icon-button { display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted-strong); background: var(--surface); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; transition: all .2s ease; }
 .theme-toggle:hover, .icon-button:hover { border-color: var(--line-strong); color: var(--text-strong); transform: translateY(-1px); }
 .error-banner { max-width: 1200px; margin: 18px auto 0; padding: 12px 16px; border: 1px solid #e8c1b4; border-radius: 9px; background: #fff3ef; color: #8d3f31; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }

@@ -5,7 +5,8 @@ import {
 } from 'recharts';
 import type { CycleData } from '../types';
 import { VERTICALS } from '../types';
-import { asTemperature, colorFor, currentObservation, delta, formatMonth, formatSigned, getExecutiveBrief } from '../lib/cycle';
+import { asTemperature, colorFor, currentObservation, delta, getExecutiveBrief } from '../lib/cycle';
+import { formatMonth, formatNumber, formatSigned, regimeLabel, t, type Language } from '../lib/i18n';
 import TemperatureGauge from './TemperatureGauge';
 import MacroPillarCard from './MacroPillarCard';
 import VerticalCard from './VerticalCard';
@@ -13,37 +14,38 @@ import VerticalCard from './VerticalCard';
 interface ExecutiveViewProps {
   data: CycleData;
   onMethodology: () => void;
+  language: Language;
 }
 
-function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: { value: number; color: string; name: string }[]; label?: string }) {
+function ChartTooltip({ active, payload, label, language }: { active?: boolean; payload?: { value: number; color: string; name: string }[]; label?: string; language: Language }) {
   if (!active || !payload?.length) return null;
   return (
     <div className="chart-tooltip">
-      <span className="tooltip-date">{formatMonth(String(label), { month: 'long', year: 'numeric' })}</span>
-      <div className="tooltip-reading"><i style={{ background: payload[0].color }} />Cycle temperature <strong>{Number(payload[0].value).toFixed(1)}</strong></div>
-      <small>Composite index · 50 is neutral</small>
+      <span className="tooltip-date">{formatMonth(String(label), language, { month: 'long', year: 'numeric' })}</span>
+      <div className="tooltip-reading"><i style={{ background: payload[0].color }} />{t(language, 'cycleTemperature')} <strong>{formatNumber(Number(payload[0].value), language)}</strong></div>
+      <small>{t(language, 'compositeIndex')}</small>
     </div>
   );
 }
 
-function RegimeScale({ active }: { active: number }) {
+function RegimeScale({ active, language }: { active: number; language: Language }) {
   const bands = [
-    { name: 'Contraction', range: '<30', color: '#1d4ed8' },
-    { name: 'Slowdown', range: '30–45', color: '#0284c7' },
-    { name: 'Normal', range: '45–55', color: '#0f766e' },
-    { name: 'Expansion', range: '55–70', color: '#d97706' },
-    { name: 'Overheating', range: '>70', color: '#dc2626' },
+    { regime: 'Contraction', range: '<30', color: '#1d4ed8' },
+    { regime: 'Slowdown', range: '30–45', color: '#0284c7' },
+    { regime: 'Normal', range: '45–55', color: '#0f766e' },
+    { regime: 'Expansion', range: '55–70', color: '#d97706' },
+    { regime: 'Overheating', range: '>70', color: '#dc2626' },
   ];
   return (
     <div className="regime-scale">
-      <div className="scale-heading"><span>Cycle regime scale</span><span className="scale-current"><i style={{ background: colorFor(active) }} /> Current: {active.toFixed(0)}</span></div>
-      <div className="scale-track">{bands.map((band) => <span key={band.name} style={{ background: band.color }} />)}</div>
-      <div className="scale-items">{bands.map((band) => <span key={band.name}><b>{band.range}</b>{band.name}</span>)}</div>
+      <div className="scale-heading"><span>{t(language, 'cycleScale')}</span><span className="scale-current"><i style={{ background: colorFor(active) }} /> {t(language, 'current')}: {formatNumber(active, language, 0)}</span></div>
+      <div className="scale-track">{bands.map((band) => <span key={band.regime} style={{ background: band.color }} />)}</div>
+      <div className="scale-items">{bands.map((band) => <span key={band.regime}><b>{band.range}</b>{regimeLabel(band.regime, language)}</span>)}</div>
     </div>
   );
 }
 
-export default function ExecutiveView({ data, onMethodology }: ExecutiveViewProps) {
+export default function ExecutiveView({ data, onMethodology, language }: ExecutiveViewProps) {
   const current = currentObservation(data);
   const temps = data.months.map((month) => month.temperature);
   const overallDelta1m = delta(temps, 1);
@@ -54,62 +56,62 @@ export default function ExecutiveView({ data, onMethodology }: ExecutiveViewProp
     <motion.main className="page-shell" key="executive" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32 }}>
       <section className="page-intro">
         <div>
-          <span className="section-kicker">The current read</span>
-          <h1>Sweden’s economy,<br className="desktop-break" /> at a glance.</h1>
-          <p>A considered view of where the business cycle is, and what’s moving it.</p>
+          <span className="section-kicker">{t(language, 'introKicker')}</span>
+          <h1>{language === 'sv' ? <>Sveriges ekonomi,<br className="desktop-break" /> i korthet.</> : <>Sweden’s economy,<br className="desktop-break" /> at a glance.</>}</h1>
+          <p>{t(language, 'introDescription')}</p>
         </div>
-        <div className="intro-side-note"><span className="live-dot" /> Monthly data pulse <span className="note-divider" /> 36-month lens</div>
+        <div className="intro-side-note"><span className="live-dot" /> {t(language, 'monthlyPulse')} <span className="note-divider" /> {t(language, 'rollingLens')}</div>
       </section>
 
       <section className="hero-grid">
         <article className="hero-gauge-card" style={{ '--gauge-color': colorFor(current.temperature) } as React.CSSProperties}>
-          <div className="hero-card-head"><span className="section-kicker">Sweden · business cycle temperature</span><button className="text-button" onClick={onMethodology}>How is this made? <Info size={14} /></button></div>
-          <TemperatureGauge score={current.temperature} delta1m={overallDelta1m} delta3m={overallDelta3m} />
-          <div className="gauge-context"><span>Weak</span><span>Long-run normal</span><span>Strong</span></div>
+          <div className="hero-card-head"><span className="section-kicker">{t(language, 'nationalTemperature')}</span><button className="text-button" onClick={onMethodology}>{t(language, 'howMade')} <Info size={14} /></button></div>
+          <TemperatureGauge score={current.temperature} delta1m={overallDelta1m} delta3m={overallDelta3m} language={language} />
+          <div className="gauge-context"><span>{t(language, 'weak')}</span><span>{t(language, 'longRunNormal')}</span><span>{t(language, 'strong')}</span></div>
         </article>
         <article className="brief-card">
-          <div className="brief-label"><span className="brief-icon"><ArrowUpRight size={17} /></span><span className="section-kicker">Executive brief</span></div>
-          <h2>One number.<br />A wider perspective.</h2>
-          <p className="brief-copy">{getExecutiveBrief(data)}</p>
+          <div className="brief-label"><span className="brief-icon"><ArrowUpRight size={17} /></span><span className="section-kicker">{t(language, 'brief')}</span></div>
+          <h2>{language === 'sv' ? <>En siffra.<br />Ett större perspektiv.</> : <>One number.<br />A wider perspective.</>}</h2>
+          <p className="brief-copy">{getExecutiveBrief(data, language)}</p>
           <div className="brief-divider" />
-          <RegimeScale active={current.temperature} />
-          <div className="brief-foot"><span>Composite temperature</span><strong className="tabular-nums">{current.temperature.toFixed(1)} <small>/ 100</small></strong></div>
+          <RegimeScale active={current.temperature} language={language} />
+          <div className="brief-foot"><span>{t(language, 'compositeTemperature')}</span><strong className="tabular-nums">{formatNumber(current.temperature, language)} <small>/ 100</small></strong></div>
         </article>
       </section>
 
       <section className="content-section">
         <div className="section-heading">
-          <div><span className="section-kicker">Four signals · one economy</span><h2>Macro pillars</h2></div>
-          <span className="section-aside">Current readings <span>·</span> 1M change</span>
+          <div><span className="section-kicker">{t(language, 'signals')}</span><h2>{t(language, 'macroPillars')}</h2></div>
+          <span className="section-aside">{t(language, 'currentReadings')} <span>·</span> {t(language, 'oneMonthChange')}</span>
         </div>
         <div className="pillar-grid">
-          <MacroPillarCard title="Sentiment" eyebrow="Economic tendency indicator" value={current.overallIndex.toFixed(1)} unit="index" change={delta(data.months.map((m) => m.overallIndex), 1)} weight="45%" series={data.months.slice(-36).map((m) => m.overallIndex)} color="#3885be" icon="sentiment" note="NIER · long-run mean 100" />
-          <MacroPillarCard title="Growth" eyebrow="GDP, seasonally adjusted" value={formatSigned(current.gdpGrowth)} unit="QoQ %" change={delta(data.months.map((m) => m.gdpGrowth), 3)} weight="20%" series={data.months.slice(-36).map((m) => m.gdpGrowth)} color="#6e9a73" icon="growth" note="SCB · quarterly trend" />
-          <MacroPillarCard title="Labour" eyebrow="Unemployment, seasonally adjusted" value={current.unemployment.toFixed(1)} unit="%" change={delta(data.months.map((m) => m.unemployment), 1)} inverseChange weight="20%" series={data.months.slice(-36).map((m) => m.unemployment)} color="#c27f5e" icon="labor" note="SCB · lower is stronger" />
-          <MacroPillarCard title="Monetary" eyebrow="CPIF inflation · policy rate" value={current.cpif.toFixed(1)} unit={`% · ${current.policyRate.toFixed(2)}% rate`} change={delta(data.months.map((m) => m.cpif), 1)} inverseChange weight="15%" series={data.months.slice(-36).map((m) => m.cpif)} color="#927db2" icon="monetary" note="SCB + Riksbank · target 2%" />
+          <MacroPillarCard language={language} title={t(language, 'sentiment')} eyebrow={t(language, 'sentimentEyebrow')} value={formatNumber(current.overallIndex, language)} unit="index" change={delta(data.months.map((m) => m.overallIndex), 1)} weight="45%" series={data.months.slice(-36).map((m) => m.overallIndex)} color="#3885be" icon="sentiment" note={t(language, 'niERMean')} />
+          <MacroPillarCard language={language} title={t(language, 'growth')} eyebrow={t(language, 'growthEyebrow')} value={formatSigned(current.gdpGrowth, language)} unit={t(language, 'qoq')} change={delta(data.months.map((m) => m.gdpGrowth), 3)} weight="20%" series={data.months.slice(-36).map((m) => m.gdpGrowth)} color="#6e9a73" icon="growth" note={t(language, 'gdpTrend')} />
+          <MacroPillarCard language={language} title={t(language, 'labor')} eyebrow={t(language, 'laborEyebrow')} value={formatNumber(current.unemployment, language)} unit="%" change={delta(data.months.map((m) => m.unemployment), 1)} inverseChange weight="20%" series={data.months.slice(-36).map((m) => m.unemployment)} color="#c27f5e" icon="labor" note={t(language, 'lowerStronger')} />
+          <MacroPillarCard language={language} title={t(language, 'monetary')} eyebrow={t(language, 'monetaryEyebrow')} value={formatNumber(current.cpif, language)} unit={`% · ${formatNumber(current.policyRate, language, 2)}% ${t(language, 'rate')}`} change={delta(data.months.map((m) => m.cpif), 1)} inverseChange weight="15%" series={data.months.slice(-36).map((m) => m.cpif)} color="#927db2" icon="monetary" note={t(language, 'targetTwo')} />
         </div>
       </section>
 
       <section className="content-section">
         <div className="section-heading">
-          <div><span className="section-kicker">Five perspectives · one cycle</span><h2>Explore by sector</h2></div>
-          <span className="section-aside">Index <b>100</b> = historical norm <ArrowUpRightFromSquare size={13} /></span>
+          <div><span className="section-kicker">{t(language, 'verticalPerspective')}</span><h2>{t(language, 'exploreSectors')}</h2></div>
+          <span className="section-aside">{t(language, 'indexNorm')} <ArrowUpRightFromSquare size={13} /></span>
         </div>
         <div className="vertical-grid">
           {VERTICALS.map((vertical) => {
             const values = data.months.map((month) => month.verticals[vertical.slug] ?? 100);
-            return <VerticalCard key={vertical.slug} vertical={vertical} index={current.verticals[vertical.slug] ?? 100} temperature={asTemperature(current.verticals[vertical.slug] ?? 100)} change={delta(values, 1)} isLeading={(current.verticals[vertical.slug] ?? 100) >= current.overallIndex} series={values.slice(-12)} />;
+            return <VerticalCard key={vertical.slug} vertical={vertical} index={current.verticals[vertical.slug] ?? 100} temperature={asTemperature(current.verticals[vertical.slug] ?? 100)} change={delta(values, 1)} isLeading={(current.verticals[vertical.slug] ?? 100) >= current.overallIndex} series={values.slice(-12)} language={language} />;
           })}
         </div>
       </section>
 
       <section className="content-section history-section">
         <div className="section-heading">
-          <div><span className="section-kicker">36 months · composite score</span><h2>The cycle, over time</h2></div>
-          <span className="chart-legend"><i style={{ background: colorFor(current.temperature) }} /> Sweden temperature</span>
+          <div><span className="section-kicker">{t(language, 'compositeScore')}</span><h2>{t(language, 'cycleOverTime')}</h2></div>
+          <span className="chart-legend"><i style={{ background: colorFor(current.temperature) }} /> {t(language, 'swedenTemperature')}</span>
         </div>
         <div className="history-chart-card">
-          <div className="chart-topline"><span>Temperature index</span><span>0–100 scale <span className="chart-dot">·</span> Neutral at 50</span></div>
+          <div className="chart-topline"><span>{t(language, 'temperatureIndex')}</span><span>{t(language, 'neutralAt')}</span></div>
           <div className="history-chart">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={last} margin={{ top: 12, right: 12, left: -18, bottom: 0 }}>
@@ -120,17 +122,17 @@ export default function ExecutiveView({ data, onMethodology }: ExecutiveViewProp
                 <ReferenceArea y1={55} y2={70} fill="#d97706" fillOpacity={0.035} />
                 <ReferenceArea y1={70} y2={100} fill="#dc2626" fillOpacity={0.03} />
                 <CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 5" />
-                <XAxis dataKey="label" tickFormatter={(value) => formatMonth(value)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} interval={5} />
+                <XAxis dataKey="label" tickFormatter={(value) => formatMonth(value, language)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} interval={5} />
                 <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
-                <Tooltip content={<ChartTooltip />} />
+                <Tooltip content={<ChartTooltip language={language} />} />
                 <Area type="monotone" dataKey="temperature" stroke={colorFor(current.temperature)} strokeWidth={2.5} fill="url(#temperatureFill)" activeDot={{ r: 5, strokeWidth: 3, stroke: 'var(--surface)' }} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <div className="chart-band-labels"><span>Contraction</span><span>Slowdown</span><span>Normal</span><span>Expansion</span><span>Overheating</span></div>
+          <div className="chart-band-labels"><span>{t(language, 'contraction')}</span><span>{t(language, 'slowdown')}</span><span>{t(language, 'normal')}</span><span>{t(language, 'expansion')}</span><span>{t(language, 'overheating')}</span></div>
         </div>
       </section>
-      <footer className="page-footer"><span>Made for perspective, not prediction.</span><span>Sources: NIER · Statistics Sweden · Sveriges Riksbank</span></footer>
+      <footer className="page-footer"><span>{t(language, 'madeForPerspective')}</span><span>{t(language, 'allSources')}</span></footer>
     </motion.main>
   );
 }
