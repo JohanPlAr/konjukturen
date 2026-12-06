@@ -52,17 +52,29 @@ function categoryByLabel(metadata, dimensionId, pattern) {
   return match[0];
 }
 
-function timeCodes(dataset, dimensionId, count) {
-  const codes = Object.keys(dataset.dimension[dimensionId].category.index);
-  return codes.slice(-count);
+function latestAtOrBefore(series, month) {
+  if (!series) return undefined;
+  return [...series].filter(([date]) => date <= month).at(-1)?.[1];
 }
 
 async function fetchScbSeries(tableId, count, selectors, transform = (value) => value) {
   const metadata = await fetchJson(`${SCB_URL}/tables/${tableId}/metadata?lang=en`);
-  const dataset = await fetchJson(`${SCB_URL}/tables/${tableId}/data?outputFormat=json-stat2&lang=en`);
   const timeId = metadata.role.time?.[0] ?? metadata.id.find((id) => /tid|time|month|quarter/i.test(id));
   if (!timeId) throw new Error(`No time dimension found for SCB table ${tableId}`);
-  const codes = timeCodes(dataset, timeId, count);
+  const codes = Object.keys(metadata.dimension[timeId].category.index).slice(-count);
+  const selection = metadata.id.map((id) => {
+    if (id === timeId) return { variableCode: id, valueCodes: codes };
+    const defaultCode = Object.entries(metadata.dimension[id].category.index)
+      .sort((a, b) => a[1] - b[1])[0]?.[0];
+    const selectedCode = selectors[id] ?? defaultCode;
+    if (selectedCode === undefined) throw new Error(`No selection available for SCB dimension ${id}`);
+    return { variableCode: id, valueCodes: [selectedCode] };
+  });
+  const dataset = await fetchJson(`${SCB_URL}/tables/${tableId}/data?outputFormat=json-stat2&lang=en`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ selection }),
+  });
   const series = new Map();
   for (const code of codes) {
     const match = code.match(/^(\d{4})M(\d{1,2})$/) ?? code.match(/^(\d{4})K([1-4])$/);
@@ -182,6 +194,23 @@ try {
   const contentId = meta.role.metric?.[0] ?? meta.id.find((id) => /contents/i.test(id));
   const content = categoryByLabel(meta, contentId, /annual changes/);
   cpif = await fetchScbSeries(tableId, 36, { [contentId]: content });
+  const flashTableId = await resolveTable(
+    'CPI flash estimate preliminary changes CPIF two decimals',
+    'TAB6394',
+    (label) => /CPI flash estimate.*two decimals/i.test(label),
+  );
+  const flashMeta = await fetchJson(`${SCB_URL}/tables/${flashTableId}/metadata?lang=en`);
+  const aggregateId = flashMeta.id.find((id) => /prelaggr/i.test(id));
+  const flashContentId = flashMeta.role.metric?.[0] ?? flashMeta.id.find((id) => /contents/i.test(id));
+  const cpifAggregate = categoryByLabel(flashMeta, aggregateId, /fixed interest rate \(CPIF\)/i);
+  const annualChange = categoryByLabel(flashMeta, flashContentId, /annual changes, percent/i);
+  const flashCpif = await fetchScbSeries(flashTableId, 36, {
+    [aggregateId]: cpifAggregate,
+    [flashContentId]: annualChange,
+  });
+  for (const [month, value] of flashCpif) {
+    if (!cpif.has(month)) cpif.set(month, value);
+  }
   if (cpif.size < 36) warnings.push(`SCB CPIF returned ${cpif.size} of 36 requested months; prior values retained for older periods.`);
 } catch (error) {
   warnings.push(`SCB CPIF series retained: ${error.message}`);
@@ -261,8 +290,10 @@ const updatedMonths = allMonths.map((date) => {
       else values.verticals[key] = fresh;
     }
   }
-  if (cpif?.has(date)) values.cpif = cpif.get(date);
-  if (unemployment?.has(date)) values.unemployment = unemployment.get(date);
+  const cpifValue = latestAtOrBefore(cpif, date);
+  if (cpifValue !== undefined) values.cpif = cpifValue;
+  const unemploymentValue = latestAtOrBefore(unemployment, date);
+  if (unemploymentValue !== undefined) values.unemployment = unemploymentValue;
   const gdpValue = gdpForMonth(date);
   if (gdpValue !== undefined) values.gdpGrowth = gdpValue;
   if (policy?.has(date)) values.policyRate = policy.get(date);
