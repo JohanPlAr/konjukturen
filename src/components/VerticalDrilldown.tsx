@@ -34,6 +34,17 @@ export default function VerticalDrilldown({ data, vertical, language }: Vertical
     vertical: month.verticals[vertical.slug] ?? 100,
     national: month.overallIndex,
   }));
+  const chartValues = trend.flatMap((month) => [month.vertical, month.national]);
+  let yAxisMin = Math.min(100, Math.floor(Math.min(...chartValues) / 10) * 10);
+  let yAxisMax = Math.max(100, Math.ceil(Math.max(...chartValues) / 10) * 10);
+  if (yAxisMin === yAxisMax) {
+    yAxisMin -= 10;
+    yAxisMax += 10;
+  }
+  const yAxisTicks = Array.from(
+    { length: Math.round((yAxisMax - yAxisMin) / 10) + 1 },
+    (_, index) => yAxisMin + index * 10,
+  );
   const tableRows = data.months.slice(-12).reverse();
   const verticalPhrase = spread > 4
     ? t(language, 'phraseAhead')
@@ -96,7 +107,7 @@ export default function VerticalDrilldown({ data, vertical, language }: Vertical
               <LineChart data={trend} margin={{ top: 12, right: 14, left: -18, bottom: 0 }}>
                 <CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 5" />
                 <XAxis dataKey="date" tickFormatter={(value) => formatMonth(value, language)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} interval={5} />
-                <YAxis domain={['dataMin - 8', 'dataMax + 8']} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
+                <YAxis domain={[yAxisMin, yAxisMax]} ticks={yAxisTicks} tickFormatter={(value) => formatNumber(Number(value), language, 0)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
                 <ReferenceLine y={100} stroke="var(--muted)" strokeDasharray="2 5" strokeOpacity={0.55} />
                 <Tooltip content={<TrendTooltip language={language} />} />
                 <Line type="monotone" dataKey="vertical" name={localizedName} stroke={vertical.color} strokeWidth={2.8} dot={false} activeDot={{ r: 5, strokeWidth: 3, stroke: 'var(--surface)' }} />

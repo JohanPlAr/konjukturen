@@ -54,7 +54,10 @@ function categoryByLabel(metadata, dimensionId, pattern) {
 
 function latestAtOrBefore(series, month) {
   if (!series) return undefined;
-  return [...series].filter(([date]) => date <= month).at(-1)?.[1];
+  return [...series]
+    .filter(([date]) => date <= month)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .at(-1)?.[1];
 }
 
 async function fetchScbSeries(tableId, count, selectors, transform = (value) => value) {
@@ -105,7 +108,7 @@ async function fetchNier() {
   const indicator = metadata.variables.find((variable) => variable.code === 'Indikator');
   const period = metadata.variables.find((variable) => variable.code === 'Period');
   if (!indicator || !period) throw new Error('NIER table did not include expected indicator and period dimensions');
-  const indicatorIds = ['KIFI', 'BTVI', 'BBYG', 'BDHAN', 'BTJA', 'bhusmakro'];
+  const indicatorIds = ['KIFI', 'BTVI', 'BBYG', 'BDHAN', 'BTJA', 'bhus'];
   const periodIds = period.values.slice(-36);
   const body = {
     query: [
@@ -235,11 +238,17 @@ try {
   const statusId = dimensionIds.find((id) => /labour|status/i.test(`${id} ${meta.dimension[id].label}`));
   const status = categoryByLabel(meta, statusId, /unemployment rate, percent/i);
   const selectors = { [statusId]: status, [contentId]: Object.keys(meta.dimension[contentId].category.index)[0] };
+  const typeDataId = dimensionIds.find((id) => /type of data/i.test(meta.dimension[id].label));
+  if (!typeDataId) throw new Error('SCB AKU table did not include a type-of-data dimension');
   for (const id of dimensionIds.filter((dimensionId) => dimensionId !== statusId)) {
-    const categoryPattern = /type of data/i.test(meta.dimension[id].label)
-      ? /seasonally adjusted$/i
-      : /total|both sexes|15.?74/i;
-    selectors[id] = categoryByLabel(meta, id, categoryPattern);
+    if (id === typeDataId) {
+      const adjusted = Object.entries(meta.dimension[id].category.label)
+        .find(([, label]) => label.trim().toLowerCase() === 'seasonally adjusted');
+      if (!adjusted) throw new Error(`Could not find seasonally adjusted data in SCB dimension ${id}`);
+      selectors[id] = adjusted[0];
+    } else {
+      selectors[id] = categoryByLabel(meta, id, /total|both sexes|15.?74/i);
+    }
   }
   unemployment = await fetchScbSeries(tableId, 120, selectors);
   if (unemployment.size < 120) warnings.push(`SCB unemployment returned ${unemployment.size} of 120 requested months; prior values retained for older periods.`);
@@ -268,7 +277,7 @@ const anchorMonths = nier
   : [...retained.keys()].sort();
 const latestMonth = anchorMonths.at(-1);
 const allMonths = allAvailableMonths.filter((month) => !latestMonth || month <= latestMonth).slice(-36);
-const indicatorIds = { overallIndex: 'KIFI', manufacturing: 'BTVI', construction: 'BBYG', retail: 'BDHAN', services: 'BTJA', households: 'bhusmakro' };
+const indicatorIds = { overallIndex: 'KIFI', manufacturing: 'BTVI', construction: 'BBYG', retail: 'BDHAN', services: 'BTJA', households: 'bhus' };
 const gdpValues = gdp ? [...gdp.entries()].sort(([a], [b]) => a.localeCompare(b)) : [];
 const gdpForMonth = (month) => {
   if (!gdpValues.length) return undefined;
@@ -281,7 +290,7 @@ const gdpForMonth = (month) => {
   return prior?.[1];
 };
 const updatedMonths = allMonths.map((date) => {
-  const old = retained.get(date) ?? existing.months[0];
+  const old = retained.get(date) ?? existing.months.at(-1);
   const values = { ...old, date, verticals: { ...old.verticals } };
   for (const [key, indicatorId] of Object.entries(indicatorIds)) {
     const fresh = nier?.get(`${indicatorId}:${date}`);
@@ -296,7 +305,8 @@ const updatedMonths = allMonths.map((date) => {
   if (unemploymentValue !== undefined) values.unemployment = unemploymentValue;
   const gdpValue = gdpForMonth(date);
   if (gdpValue !== undefined) values.gdpGrowth = gdpValue;
-  if (policy?.has(date)) values.policyRate = policy.get(date);
+  const policyValue = latestAtOrBefore(policy, date);
+  if (policyValue !== undefined) values.policyRate = policyValue;
   return values;
 });
 const scoredMonths = updatedMonths.map((values, index) => {
@@ -322,7 +332,7 @@ const result = {
   ...existing,
   updatedAt: new Date().toISOString().slice(0, 10),
   source: 'NIER · Statistics Sweden (SCB) · Sveriges Riksbank',
-  methodology: 'A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. A neutral composite reading is 50. Source data are revised by their publishers.',
+  methodology: 'A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% seasonally adjusted unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. The household vertical uses NIER’s headline Household Confidence Indicator. A neutral composite reading is 50. Source data are revised by their publishers.',
   months: finalMonths,
 };
 

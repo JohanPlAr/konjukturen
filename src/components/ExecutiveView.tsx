@@ -38,7 +38,7 @@ function RegimeScale({ active, language }: { active: number; language: Language 
   ];
   return (
     <div className="regime-scale">
-      <div className="scale-heading"><span>{t(language, 'cycleScale')}</span><span className="scale-current"><i style={{ background: colorFor(active) }} /> {t(language, 'current')}: {formatNumber(active, language, 0)}</span></div>
+      <div className="scale-heading"><span>{t(language, 'cycleScale')}</span><span className="scale-current"><i style={{ background: colorFor(active) }} /> {t(language, 'current')}: {formatNumber(active, language)}</span></div>
       <div className="scale-track">{bands.map((band) => <span key={band.regime} style={{ background: band.color }} />)}</div>
       <div className="scale-items">{bands.map((band) => <span key={band.regime}><b>{band.range}</b>{regimeLabel(band.regime, language)}</span>)}</div>
     </div>
@@ -123,7 +123,7 @@ export default function ExecutiveView({ data, onMethodology, language }: Executi
                 <ReferenceArea y1={70} y2={100} fill="#dc2626" fillOpacity={0.03} />
                 <CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 5" />
                 <XAxis dataKey="label" tickFormatter={(value) => formatMonth(value, language)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} interval={5} />
-                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
+                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(value) => formatNumber(Number(value), language, 0)} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
                 <Tooltip content={<ChartTooltip language={language} />} />
                 <Area type="monotone" dataKey="temperature" stroke={colorFor(current.temperature)} strokeWidth={2.5} fill="url(#temperatureFill)" activeDot={{ r: 5, strokeWidth: 3, stroke: 'var(--surface)' }} />
               </AreaChart>

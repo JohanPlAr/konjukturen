@@ -24,6 +24,7 @@ export default function TemperatureGauge({
   const y = 140 + Math.sin(angle) * 90;
   const DeltaIcon = ({ value }: { value: number }) =>
     value > 0.05 ? <ArrowUpRight size={13} /> : value < -0.05 ? <ArrowDownRight size={13} /> : <Minus size={13} />;
+  const deltaTone = (value: number) => value > 0.05 ? 'positive' : value < -0.05 ? 'negative' : '';
 
   return (
     <div className={`gauge-wrap ${compact ? 'gauge-compact' : ''}`} style={{ '--gauge-color': color } as React.CSSProperties}>
@@ -68,8 +69,8 @@ export default function TemperatureGauge({
           {regimeLabel(regimeFor(score), language)}
         </span>
         <div className="delta-pills">
-          <span className="delta-pill"><DeltaIcon value={delta1m} />{language === 'sv' ? `1 ${t(language, 'monthsShort')}` : '1M'} {formatSigned(delta1m, language)}</span>
-          <span className="delta-pill"><DeltaIcon value={delta3m} />{language === 'sv' ? `3 ${t(language, 'monthsShort')}` : '3M'} {formatSigned(delta3m, language)}</span>
+          <span className={`delta-pill ${deltaTone(delta1m)}`}><DeltaIcon value={delta1m} />{language === 'sv' ? `1 ${t(language, 'monthsShort')}` : '1M'} {formatSigned(delta1m, language)}</span>
+          <span className={`delta-pill ${deltaTone(delta3m)}`}><DeltaIcon value={delta3m} />{language === 'sv' ? `3 ${t(language, 'monthsShort')}` : '3M'} {formatSigned(delta3m, language)}</span>
         </div>
       </div>
     </div>

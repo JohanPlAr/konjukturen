@@ -66,7 +66,7 @@ export function createSeedData() {
   return {
     updatedAt: '2026-11-30',
     source: 'Seed data · illustrative values pending automated source refresh',
-    methodology: 'A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. The neutral composite reading is 50. Seed observations are illustrative, not official source readings.',
+    methodology: 'A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% seasonally adjusted unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. The household vertical uses NIER’s headline Household Confidence Indicator. The neutral composite reading is 50. Seed observations are illustrative, not official source readings.',
     months,
   };
 }
