@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "source": "NIER · Statistics Sweden (SCB) · Sveriges Riksbank",
   "methodology": "A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% seasonally adjusted unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. The household vertical uses NIER’s headline Household Confidence Indicator. A neutral composite reading is 50. Source data are revised by their publishers.",
   "months": [
@@ -22,7 +22,7 @@
     {
       "date": "2024-01",
       "overallIndex": 90.3,
-      "temperature": 36.2,
+      "temperature": 36.3,
       "gdpGrowth": -0.1,
       "unemployment": 8,
       "cpif": 3.3,
@@ -118,7 +118,7 @@
     {
       "date": "2024-07",
       "overallIndex": 95.2,
-      "temperature": 42.8,
+      "temperature": 42.9,
       "gdpGrowth": -0.1,
       "unemployment": 8.6,
       "cpif": 1.7,
@@ -326,7 +326,7 @@
     {
       "date": "2025-08",
       "overallIndex": 97,
-      "temperature": 46.5,
+      "temperature": 46.6,
       "gdpGrowth": 1.1,
       "unemployment": 8.7,
       "cpif": 3.3,
@@ -566,9 +566,9 @@
     {
       "date": "2026-11",
       "overallIndex": 104.7,
-      "temperature": 55.7,
+      "temperature": 55.2,
       "gdpGrowth": 0.4,
-      "unemployment": 8.2,
+      "unemployment": 8.6,
       "cpif": 1.9,
       "policyRate": 2,
       "verticals": {
