@@ -1,28 +1,12 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "source": "NIER · Statistics Sweden (SCB) · Sveriges Riksbank",
   "methodology": "A weighted composite on a 0–100 scale: 45% Economic Tendency Indicator (NIER), 20% GDP growth trend, 20% seasonally adjusted unemployment relative to its 10-year average (inverted), and 15% CPIF distance from the 2% target plus policy-rate direction. NIER and vertical indices use a linear 80–120 mapping to 0–100. The household vertical uses NIER’s headline Household Confidence Indicator. A neutral composite reading is 50. Source data are revised by their publishers.",
   "months": [
     {
-      "date": "2023-12",
-      "overallIndex": 84.8,
-      "temperature": 32.2,
-      "gdpGrowth": 0.1,
-      "unemployment": 8.2,
-      "cpif": 2.3,
-      "policyRate": 4,
-      "verticals": {
-        "manufacturing": 93.1,
-        "construction": 89.5,
-        "retail": 90.4,
-        "services": 86.7,
-        "households": 77.1
-      }
-    },
-    {
       "date": "2024-01",
-      "overallIndex": 90.3,
-      "temperature": 36.3,
+      "overallIndex": 90.2,
+      "temperature": 36.1,
       "gdpGrowth": -0.1,
       "unemployment": 8,
       "cpif": 3.3,
@@ -30,41 +14,41 @@
       "verticals": {
         "manufacturing": 99.1,
         "construction": 87.6,
-        "retail": 93.5,
-        "services": 90.2,
+        "retail": 93.4,
+        "services": 89.9,
         "households": 82.3
       }
     },
     {
       "date": "2024-02",
-      "overallIndex": 90.8,
-      "temperature": 38.1,
+      "overallIndex": 91,
+      "temperature": 38.4,
       "gdpGrowth": -0.1,
       "unemployment": 8.1,
       "cpif": 2.5,
       "policyRate": 4,
       "verticals": {
-        "manufacturing": 99,
-        "construction": 89.6,
-        "retail": 95.6,
-        "services": 90.1,
-        "households": 84.3
+        "manufacturing": 99.2,
+        "construction": 89.3,
+        "retail": 96,
+        "services": 90.2,
+        "households": 84.2
       }
     },
     {
       "date": "2024-03",
-      "overallIndex": 92.9,
-      "temperature": 40.3,
+      "overallIndex": 92.8,
+      "temperature": 40.2,
       "gdpGrowth": -0.1,
       "unemployment": 8.7,
       "cpif": 2.2,
       "policyRate": 4,
       "verticals": {
         "manufacturing": 97.8,
-        "construction": 87.4,
-        "retail": 97.7,
+        "construction": 87.1,
+        "retail": 97.4,
         "services": 93.4,
-        "households": 89.7
+        "households": 89.4
       }
     },
     {
@@ -76,11 +60,11 @@
       "cpif": 2.3,
       "policyRate": 4,
       "verticals": {
-        "manufacturing": 99.1,
+        "manufacturing": 99,
         "construction": 90.9,
-        "retail": 103,
+        "retail": 103.3,
         "services": 93.7,
-        "households": 92
+        "households": 92.3
       }
     },
     {
@@ -92,43 +76,43 @@
       "cpif": 2.3,
       "policyRate": 3.75,
       "verticals": {
-        "manufacturing": 98.6,
-        "construction": 89.2,
+        "manufacturing": 98.5,
+        "construction": 89.1,
         "retail": 91.9,
         "services": 95,
-        "households": 94.1
+        "households": 94.3
       }
     },
     {
       "date": "2024-06",
-      "overallIndex": 96.3,
-      "temperature": 41.8,
+      "overallIndex": 96.2,
+      "temperature": 41.7,
       "gdpGrowth": -0.8,
       "unemployment": 8.3,
       "cpif": 1.4,
       "policyRate": 3.75,
       "verticals": {
-        "manufacturing": 97.3,
-        "construction": 91.4,
-        "retail": 101.5,
+        "manufacturing": 97.2,
+        "construction": 91.3,
+        "retail": 101.7,
         "services": 97.4,
-        "households": 96.4
+        "households": 96.5
       }
     },
     {
       "date": "2024-07",
-      "overallIndex": 95.2,
-      "temperature": 42.9,
+      "overallIndex": 95.4,
+      "temperature": 43.1,
       "gdpGrowth": -0.1,
       "unemployment": 8.6,
       "cpif": 1.7,
       "policyRate": 3.75,
       "verticals": {
-        "manufacturing": 97,
+        "manufacturing": 97.2,
         "construction": 92.1,
         "retail": 101.7,
         "services": 95.2,
-        "households": 96.2
+        "households": 96.6
       }
     },
     {
@@ -142,9 +126,9 @@
       "verticals": {
         "manufacturing": 97,
         "construction": 91.7,
-        "retail": 101,
+        "retail": 100.9,
         "services": 93.6,
-        "households": 98
+        "households": 97.9
       }
     },
     {
@@ -159,104 +143,104 @@
         "manufacturing": 93.5,
         "construction": 87.9,
         "retail": 104.9,
-        "services": 96,
+        "services": 96.1,
         "households": 100.1
       }
     },
     {
       "date": "2024-10",
-      "overallIndex": 93.1,
-      "temperature": 41.6,
+      "overallIndex": 92.9,
+      "temperature": 41.4,
       "gdpGrowth": 0.2,
       "unemployment": 8.3,
       "cpif": 1.5,
       "policyRate": 3.25,
       "verticals": {
-        "manufacturing": 91,
+        "manufacturing": 90.9,
         "construction": 88.8,
-        "retail": 102.6,
-        "services": 94.9,
-        "households": 100.4
+        "retail": 103.1,
+        "services": 94.7,
+        "households": 100
       }
     },
     {
       "date": "2024-11",
-      "overallIndex": 96.6,
-      "temperature": 46.4,
+      "overallIndex": 96.3,
+      "temperature": 46.1,
       "gdpGrowth": 0.2,
       "unemployment": 8.3,
       "cpif": 1.9,
       "policyRate": 2.75,
       "verticals": {
-        "manufacturing": 95.8,
-        "construction": 89.3,
-        "retail": 105.4,
-        "services": 97.4,
+        "manufacturing": 95.5,
+        "construction": 89.1,
+        "retail": 104.9,
+        "services": 97.1,
         "households": 100.8
       }
     },
     {
       "date": "2024-12",
-      "overallIndex": 95.8,
-      "temperature": 44.2,
+      "overallIndex": 96,
+      "temperature": 44.4,
       "gdpGrowth": 0.2,
       "unemployment": 8.5,
       "cpif": 1.5,
       "policyRate": 2.75,
       "verticals": {
-        "manufacturing": 95.1,
-        "construction": 86.5,
+        "manufacturing": 95.4,
+        "construction": 86.9,
         "retail": 108,
-        "services": 98.3,
-        "households": 97.5
+        "services": 98.4,
+        "households": 97.2
       }
     },
     {
       "date": "2025-01",
-      "overallIndex": 95.6,
-      "temperature": 42.5,
+      "overallIndex": 95.5,
+      "temperature": 42.4,
       "gdpGrowth": 0,
       "unemployment": 9.8,
       "cpif": 2.2,
       "policyRate": 2.5,
       "verticals": {
-        "manufacturing": 93.7,
-        "construction": 92.7,
+        "manufacturing": 93.6,
+        "construction": 92.5,
         "retail": 106.5,
-        "services": 98.5,
-        "households": 97.6
+        "services": 98.2,
+        "households": 97.5
       }
     },
     {
       "date": "2025-02",
-      "overallIndex": 96,
-      "temperature": 42.7,
+      "overallIndex": 96.2,
+      "temperature": 42.9,
       "gdpGrowth": 0,
       "unemployment": 9,
       "cpif": 2.9,
       "policyRate": 2.25,
       "verticals": {
-        "manufacturing": 95.5,
-        "construction": 89.4,
-        "retail": 110.3,
-        "services": 99,
-        "households": 94.8
+        "manufacturing": 95.9,
+        "construction": 89.1,
+        "retail": 111,
+        "services": 99.2,
+        "households": 94.6
       }
     },
     {
       "date": "2025-03",
-      "overallIndex": 95,
-      "temperature": 43.6,
+      "overallIndex": 94.9,
+      "temperature": 43.5,
       "gdpGrowth": 0,
       "unemployment": 8,
       "cpif": 2.3,
       "policyRate": 2.25,
       "verticals": {
         "manufacturing": 96.4,
-        "construction": 91.2,
-        "retail": 104.9,
-        "services": 98.2,
-        "households": 90.6
+        "construction": 90.9,
+        "retail": 104.4,
+        "services": 98,
+        "households": 90.7
       }
     },
     {
@@ -268,11 +252,11 @@
       "cpif": 2.3,
       "policyRate": 2.25,
       "verticals": {
-        "manufacturing": 99,
-        "construction": 94.2,
-        "retail": 104.7,
+        "manufacturing": 98.8,
+        "construction": 94.1,
+        "retail": 104.9,
         "services": 98,
-        "households": 84.6
+        "households": 85.2
       }
     },
     {
@@ -287,71 +271,71 @@
         "manufacturing": 101.4,
         "construction": 98.3,
         "retail": 103.9,
-        "services": 96.9,
-        "households": 87
+        "services": 96.8,
+        "households": 87.1
       }
     },
     {
       "date": "2025-06",
-      "overallIndex": 93.4,
-      "temperature": 41.1,
+      "overallIndex": 93.3,
+      "temperature": 41,
       "gdpGrowth": 0.1,
       "unemployment": 8.3,
       "cpif": 2.8,
       "policyRate": 2,
       "verticals": {
-        "manufacturing": 97.7,
-        "construction": 95.6,
-        "retail": 100.9,
-        "services": 93.8,
-        "households": 88.3
+        "manufacturing": 97.5,
+        "construction": 95.9,
+        "retail": 100.8,
+        "services": 94,
+        "households": 88.1
       }
     },
     {
       "date": "2025-07",
-      "overallIndex": 94.7,
-      "temperature": 44.3,
+      "overallIndex": 94.8,
+      "temperature": 44.4,
       "gdpGrowth": 1.1,
       "unemployment": 8.9,
       "cpif": 3,
       "policyRate": 2,
       "verticals": {
-        "manufacturing": 95.3,
+        "manufacturing": 95.5,
         "construction": 93.9,
         "retail": 101.9,
-        "services": 98.6,
+        "services": 98.5,
         "households": 91.1
       }
     },
     {
       "date": "2025-08",
-      "overallIndex": 97,
-      "temperature": 46.6,
+      "overallIndex": 96.8,
+      "temperature": 46.3,
       "gdpGrowth": 1.1,
       "unemployment": 8.7,
       "cpif": 3.3,
       "policyRate": 2,
       "verticals": {
-        "manufacturing": 97.6,
+        "manufacturing": 97.3,
         "construction": 96.6,
         "retail": 105.3,
         "services": 100.1,
-        "households": 91.7
+        "households": 91.6
       }
     },
     {
       "date": "2025-09",
-      "overallIndex": 97.6,
-      "temperature": 47.5,
+      "overallIndex": 97.4,
+      "temperature": 47.2,
       "gdpGrowth": 1.1,
       "unemployment": 8.8,
       "cpif": 3.1,
       "policyRate": 2,
       "verticals": {
-        "manufacturing": 99.3,
+        "manufacturing": 98.7,
         "construction": 94.7,
         "retail": 106.3,
-        "services": 99.3,
+        "services": 99.5,
         "households": 92.8
       }
     },
@@ -364,43 +348,43 @@
       "cpif": 3.1,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 98.1,
-        "construction": 95.9,
-        "retail": 113.2,
-        "services": 102.3,
-        "households": 96
+        "manufacturing": 98.5,
+        "construction": 95.6,
+        "retail": 112.8,
+        "services": 102,
+        "households": 95.8
       }
     },
     {
       "date": "2025-11",
-      "overallIndex": 100.9,
-      "temperature": 49.7,
+      "overallIndex": 100.6,
+      "temperature": 49.3,
       "gdpGrowth": 0.2,
       "unemployment": 9,
       "cpif": 2.3,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 100.3,
+        "manufacturing": 99.9,
         "construction": 100.9,
-        "retail": 109.9,
-        "services": 103.5,
-        "households": 95.1
+        "retail": 109.7,
+        "services": 103.2,
+        "households": 95.2
       }
     },
     {
       "date": "2025-12",
-      "overallIndex": 102.6,
-      "temperature": 52.2,
+      "overallIndex": 102.7,
+      "temperature": 52.3,
       "gdpGrowth": 0.2,
       "unemployment": 8.8,
       "cpif": 2.1,
       "policyRate": 1.75,
       "verticals": {
         "manufacturing": 102.4,
-        "construction": 97.7,
-        "retail": 110.2,
-        "services": 105.4,
-        "households": 95.5
+        "construction": 98.4,
+        "retail": 110,
+        "services": 105.6,
+        "households": 95.3
       }
     },
     {
@@ -416,38 +400,38 @@
         "construction": 94.8,
         "retail": 110.4,
         "services": 104.4,
-        "households": 95
+        "households": 94.9
       }
     },
     {
       "date": "2026-02",
-      "overallIndex": 99.3,
-      "temperature": 47.4,
+      "overallIndex": 99.5,
+      "temperature": 47.6,
       "gdpGrowth": -0.2,
       "unemployment": 8.4,
       "cpif": 1.7,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 96.7,
-        "construction": 98.5,
+        "manufacturing": 96.9,
+        "construction": 98.3,
         "retail": 108.8,
-        "services": 103.1,
-        "households": 96.7
+        "services": 103.6,
+        "households": 96.5
       }
     },
     {
       "date": "2026-03",
-      "overallIndex": 99.8,
-      "temperature": 46.8,
+      "overallIndex": 99.7,
+      "temperature": 46.7,
       "gdpGrowth": -0.2,
       "unemployment": 9.2,
       "cpif": 1.6,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 100.3,
+        "manufacturing": 100,
         "construction": 101.1,
-        "retail": 102.8,
-        "services": 101.4,
+        "retail": 102.3,
+        "services": 101.3,
         "households": 95.5
       }
     },
@@ -460,59 +444,59 @@
       "cpif": 0.8,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 100,
+        "manufacturing": 99.8,
         "construction": 97.5,
-        "retail": 110.5,
-        "services": 102.2,
-        "households": 92.4
+        "retail": 110.8,
+        "services": 102.1,
+        "households": 92.8
       }
     },
     {
       "date": "2026-05",
-      "overallIndex": 100.5,
-      "temperature": 52.7,
+      "overallIndex": 100.4,
+      "temperature": 52.6,
       "gdpGrowth": 1.4,
       "unemployment": 8.8,
       "cpif": 1.5,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 101.8,
+        "manufacturing": 101.4,
         "construction": 96.7,
-        "retail": 110.7,
+        "retail": 111.2,
         "services": 101.9,
-        "households": 93.6
+        "households": 94
       }
     },
     {
       "date": "2026-06",
-      "overallIndex": 101.9,
-      "temperature": 53.8,
+      "overallIndex": 102.1,
+      "temperature": 54,
       "gdpGrowth": 1.4,
       "unemployment": 8.9,
       "cpif": 1.3,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 104.3,
+        "manufacturing": 104.6,
         "construction": 95,
         "retail": 109,
-        "services": 102.4,
+        "services": 102.7,
         "households": 95.1
       }
     },
     {
       "date": "2026-07",
-      "overallIndex": 104.6,
-      "temperature": 53.1,
+      "overallIndex": 104.8,
+      "temperature": 53.4,
       "gdpGrowth": 0.4,
       "unemployment": 8.6,
       "cpif": 0.7,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 107.1,
+        "manufacturing": 107.3,
         "construction": 97.2,
-        "retail": 114.3,
-        "services": 103,
-        "households": 98
+        "retail": 114.6,
+        "services": 103.3,
+        "households": 98.2
       }
     },
     {
@@ -533,50 +517,66 @@
     },
     {
       "date": "2026-09",
-      "overallIndex": 107.2,
-      "temperature": 57.6,
+      "overallIndex": 107.1,
+      "temperature": 57.5,
       "gdpGrowth": 0.4,
       "unemployment": 8.5,
       "cpif": 1.5,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 106.4,
+        "manufacturing": 106.2,
         "construction": 101.1,
         "retail": 113,
-        "services": 106.9,
-        "households": 102.8
+        "services": 107.2,
+        "households": 102.7
       }
     },
     {
       "date": "2026-10",
-      "overallIndex": 107.4,
-      "temperature": 57.5,
+      "overallIndex": 107.3,
+      "temperature": 57.4,
       "gdpGrowth": 0.4,
       "unemployment": 8.2,
       "cpif": 1.1,
       "policyRate": 1.75,
       "verticals": {
-        "manufacturing": 110.3,
+        "manufacturing": 110.5,
         "construction": 101.1,
-        "retail": 110.5,
-        "services": 107.8,
-        "households": 94.2
+        "retail": 110.1,
+        "services": 107.3,
+        "households": 94.3
       }
     },
     {
       "date": "2026-11",
-      "overallIndex": 104.7,
-      "temperature": 55.2,
+      "overallIndex": 104.3,
+      "temperature": 54.8,
       "gdpGrowth": 0.4,
       "unemployment": 8.6,
       "cpif": 1.9,
       "policyRate": 2,
       "verticals": {
-        "manufacturing": 107.7,
-        "construction": 101.3,
-        "retail": 108,
-        "services": 106.9,
-        "households": 90.3
+        "manufacturing": 107.6,
+        "construction": 101,
+        "retail": 107.8,
+        "services": 106.3,
+        "households": 90.1
+      }
+    },
+    {
+      "date": "2026-12",
+      "overallIndex": 104.8,
+      "temperature": 55.5,
+      "gdpGrowth": 0.4,
+      "unemployment": 8.6,
+      "cpif": 1.9,
+      "policyRate": 2,
+      "verticals": {
+        "manufacturing": 109.1,
+        "construction": 101.7,
+        "retail": 105.7,
+        "services": 105.2,
+        "households": 91.2
       }
     }
   ]
